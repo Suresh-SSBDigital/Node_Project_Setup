@@ -1,116 +1,105 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 
 export default function SignInForm() {
-  const navigate = useNavigate(); // ✅ navigation
+  const navigate = useNavigate()
 
   const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
+    email: '',
+    password: '',
+  })
 
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false)
+  const [message, setMessage] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
-    });
-  };
+    })
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
+    e.preventDefault()
+    setLoading(true)
+    setMessage('')
 
     try {
-      const res = await fetch("/api/auth/signin", {
-        method: "POST",
+      const res = await fetch('/api/auth/signin', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
-      });
+      })
 
-      const data = await res.json();
+      const data = await res.json()
 
       if (!res.ok) {
-        throw new Error(data.message || "Login failed");
+        throw new Error(data.message || 'Login failed')
       }
 
-      setMessage("Login successful 🎉");
+      setMessage('Login successful')
 
-      // ✅ redirect after login
       setTimeout(() => {
-        navigate("/dashboard");
-      }, 1000);
-
-    } catch (error: any) {
-      setMessage(error.message);
+        navigate('/dashboard')
+      }, 900)
+    } catch (error: unknown) {
+      setMessage(error instanceof Error ? error.message : 'Login failed')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-
+    <form onSubmit={handleSubmit} className="space-y-3">
       <div>
-        <label className="block text-blue-900 text-sm font-medium mb-1">
-          Email
-        </label>
+        <label className="mb-1 block text-xs font-semibold text-slate-600">Enter Username *</label>
         <input
           type="email"
           name="email"
           value={formData.email}
           onChange={handleChange}
           required
-          className="w-full px-3 py-2 border rounded-lg"
-          placeholder="Enter your email"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+          placeholder="username or email"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">
-          Password
-        </label>
+        <label className="mb-1 block text-xs font-semibold text-slate-600">Password *</label>
         <input
           type="password"
           name="password"
           value={formData.password}
           onChange={handleChange}
           required
-          className="w-full px-3 py-2 border rounded-lg"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
           placeholder="Enter your password"
         />
       </div>
 
-      <div className="text-right">
-        <Link to="/forgot-password" className="text-sm text-blue-600">
+      <div className="flex items-center justify-between text-xs">
+        <Link to="/forgot-password" className="text-blue-600 hover:underline">
           Forgot Password?
+        </Link>
+        <Link to="/signup" className="text-blue-600 hover:underline">
+          Register
         </Link>
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 text-white py-2 rounded-lg"
+        className="w-full rounded-md bg-slate-300 py-2 text-sm font-semibold text-white transition hover:bg-blue-600"
       >
-        {loading ? "Logging in..." : "Sign In"}
+        {loading ? 'Signing in...' : 'Sign In'}
       </button>
 
       {message && (
-        <p className="text-center text-sm mt-2 text-gray-700">
+        <p className="mt-2 text-center text-xs text-slate-600">
           {message}
         </p>
       )}
-
-      <p className="text-center text-sm mt-4">
-        Don’t have an account?{" "}
-        <Link to="/signup" className="text-blue-600">
-          Sign Up
-        </Link>
-      </p>
     </form>
-  );
+  )
 }

@@ -13,6 +13,8 @@ import {
   CertificateLedgerPage,
   CertificatesPage,
   DashboardPage,
+  PurchaseNotificationPage,
+  SaleNotificationPage,
   TransferPage,
   UtilizationPage,
   VerificationPage,
@@ -35,6 +37,8 @@ function App() {
             <Route path="certificates/:sno" element={<CertificateLedgerPage />} />
             <Route path="transfer" element={<TransferPage />} />
             <Route path="utilization" element={<UtilizationPage />} />
+            <Route path="purchase-notifications" element={<PurchaseNotificationPage />} />
+            <Route path="sale-notifications" element={<SaleNotificationPage />} />
             <Route path="verification" element={<VerificationPage />} />
             <Route path="audit-logs" element={<AuditLogsPage />} />
           </Route>
