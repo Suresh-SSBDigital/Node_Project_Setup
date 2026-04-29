@@ -1,5 +1,5 @@
-import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { TdrProvider } from './context/TDRContext'
 
 // Auth
 import SignUp from './pages/AuthPages/SignUp'
@@ -7,32 +7,40 @@ import SignIn from './pages/AuthPages/SignIn'
 import ForgotPassword from './pages/AuthPages/ForgetPassword'
 
 // Dashboard
-import Dashboard from './pages/Dashboard/Dashboard';
-import Profile from './pages/Profile/Profile'
-import Settings from './pages/Settings/Settings'
-
-// Layout
-import DashboardLayout from './layouts/DashboardLayout'
+import {
+  ApplyTdrPage,
+  AuditLogsPage,
+  CertificateLedgerPage,
+  CertificatesPage,
+  DashboardPage,
+  TransferPage,
+  UtilizationPage,
+  VerificationPage,
+  DashboardLayout,
+} from './modules/dashboard'
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <TdrProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        {/* Auth */}
-        <Route path="/" element={<SignIn />} />
-        <Route path="/signup" element={<SignUp />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-
-        {/* Dashboard Layout Wrapper */}
-        <Route path="/dashboard" element={<DashboardLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="profile" element={<Profile />} />
-          <Route path="settings" element={<Settings />} />
-        </Route>
-
-      </Routes>
-    </BrowserRouter>
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="apply" element={<ApplyTdrPage />} />
+            <Route path="certificates" element={<CertificatesPage />} />
+            <Route path="certificates/:sno" element={<CertificateLedgerPage />} />
+            <Route path="transfer" element={<TransferPage />} />
+            <Route path="utilization" element={<UtilizationPage />} />
+            <Route path="verification" element={<VerificationPage />} />
+            <Route path="audit-logs" element={<AuditLogsPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </TdrProvider>
   )
 }
 
