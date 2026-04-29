@@ -57,7 +57,7 @@ export default function SignInForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
 
       <div>
-        <label className="block text-green-900 text-sm font-medium mb-1">
+        <label className="block text-blue-900 text-sm font-medium mb-1">
           Email
         </label>
         <input
@@ -87,7 +87,7 @@ export default function SignInForm() {
       </div>
 
       <div className="text-right">
-        <Link to="/forgot-password" className="text-sm text-green-600">
+        <Link to="/forgot-password" className="text-sm text-blue-600">
           Forgot Password?
         </Link>
       </div>
@@ -95,7 +95,7 @@ export default function SignInForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-green-600 text-white py-2 rounded-lg"
+        className="w-full bg-blue-600 text-white py-2 rounded-lg"
       >
         {loading ? "Logging in..." : "Sign In"}
       </button>
@@ -108,7 +108,7 @@ export default function SignInForm() {
 
       <p className="text-center text-sm mt-4">
         Don’t have an account?{" "}
-        <Link to="/signup" className="text-green-600">
+        <Link to="/signup" className="text-blue-600">
           Sign Up
         </Link>
       </p>
