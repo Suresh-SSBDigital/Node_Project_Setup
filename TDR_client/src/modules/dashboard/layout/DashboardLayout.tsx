@@ -4,27 +4,33 @@ import { Navbar, Sidebar } from '../components'
 import { useTdr } from '../../../context/useTdr'
 
 export default function DashboardLayout() {
-  const { theme, toasts, dismissToast } = useTdr()
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const { toasts, dismissToast } = useTdr()
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarHoverOpen, setSidebarHoverOpen] = useState(false)
+  const isSidebarExpanded = sidebarOpen || sidebarHoverOpen
 
   return (
-    <div className={theme === 'dark' ? 'dark' : ''}>
+    <div>
       <div className="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <aside className="fixed left-0 top-0 z-30 hidden h-screen w-72 lg:block">
-          <Sidebar />
-        </aside>
-
-        {mobileOpen ? (
-          <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setMobileOpen(false)}>
-            <aside className="h-full w-72 bg-white dark:bg-slate-950" onClick={(event) => event.stopPropagation()}>
-              <Sidebar />
-            </aside>
-          </div>
+        {sidebarOpen ? (
+          <div className="fixed inset-0 z-20 bg-black/40 lg:hidden" onClick={() => setSidebarOpen(false)} />
         ) : null}
 
-        <div className="lg:pl-72">
-          <div className="fixed left-0 right-0 top-0 z-20 lg:left-72">
-            <Navbar onMenuClick={() => setMobileOpen(true)} />
+        <aside
+          onMouseEnter={() => {
+            if (!sidebarOpen) setSidebarHoverOpen(true)
+          }}
+          onMouseLeave={() => {
+            if (!sidebarOpen) setSidebarHoverOpen(false)
+          }}
+          className={`fixed left-0 top-0 z-30 h-screen transition-all duration-200 ${isSidebarExpanded ? 'w-72 translate-x-0' : 'w-20 -translate-x-full lg:translate-x-0'}`}
+        >
+          <Sidebar collapsed={!isSidebarExpanded} />
+        </aside>
+
+        <div className={isSidebarExpanded ? 'lg:pl-72' : 'lg:pl-20'}>
+          <div className={`fixed left-0 right-0 top-0 z-20 ${isSidebarExpanded ? 'lg:left-72' : 'lg:left-20'}`}>
+            <Navbar onMenuClick={() => setSidebarOpen((prev) => !prev)} isSidebarOpen={sidebarOpen} />
           </div>
           <div className="px-4 pb-6 pt-20 lg:px-6">
             <main className="mx-auto max-w-[1400px]">

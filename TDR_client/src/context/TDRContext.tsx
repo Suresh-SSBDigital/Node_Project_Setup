@@ -1,4 +1,4 @@
-import { createContext, useState, type ReactNode } from 'react'
+import { createContext, useEffect, useState, type ReactNode } from 'react'
 import type { AuditLog, BlockchainRecord, TdrRecord, TdrStatus, UserRole } from '../types/tdr'
 
 const seedData: TdrRecord[] = [
@@ -81,6 +81,23 @@ export function TdrProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [globalSearch, setGlobalSearch] = useState('')
   const [toasts, setToasts] = useState<Toast[]>([])
+
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme')
+    if (storedTheme === 'light' || storedTheme === 'dark') {
+      setTheme(storedTheme)
+      return
+    }
+
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    setTheme(prefersDark ? 'dark' : 'light')
+  }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('dark', theme === 'dark')
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   const pushToast = (message: string) => {
     const id = Date.now()

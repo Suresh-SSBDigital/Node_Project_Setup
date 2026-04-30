@@ -83,9 +83,9 @@ export default function SignInForm() {
         <Link to="/forgot-password" className="text-blue-600 hover:underline">
           Forgot Password?
         </Link>
-        <Link to="/signup" className="text-blue-600 hover:underline">
+        {/* <Link to="/signup" className="text-blue-600 hover:underline">
           Register
-        </Link>
+        </Link> */}
       </div>
       <button
         type="submit"

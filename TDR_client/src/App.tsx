@@ -5,6 +5,8 @@ import { TdrProvider } from './context/TDRContext'
 import SignUp from './pages/AuthPages/SignUp'
 import SignIn from './pages/AuthPages/SignIn'
 import ForgotPassword from './pages/AuthPages/ForgetPassword'
+import Profile from './pages/Profile/Profile'
+import Settings from './pages/Settings/Settings'
 
 // Dashboard
 import {
@@ -41,6 +43,8 @@ function App() {
             <Route path="sale-notifications" element={<SaleNotificationPage />} />
             <Route path="verification" element={<VerificationPage />} />
             <Route path="audit-logs" element={<AuditLogsPage />} />
+            <Route path="profile" element={<Profile />} />
+            <Route path="site-settings" element={<Settings />} />
           </Route>
         </Routes>
       </BrowserRouter>

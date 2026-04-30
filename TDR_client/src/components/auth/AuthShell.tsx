@@ -12,7 +12,7 @@ export default function AuthShell({ title, activeTab, children }: AuthShellProps
     `rounded-md px-3 py-2 text-xs font-semibold transition ${
       isActive
         ? 'bg-blue-600 text-white shadow-sm'
-        : 'bg-white text-slate-600 hover:bg-slate-100'
+        : 'bg-gray-300 text-slate-600 hover:bg-slate-100'
     }`
 
   return (
@@ -31,15 +31,12 @@ export default function AuthShell({ title, activeTab, children }: AuthShellProps
           </div>
 
           <h2 className="mb-3 text-center text-sm font-semibold text-slate-700">{title}</h2>
-          <div className="mb-4 grid grid-cols-3 gap-2">
+          <div className="mb-4 grid grid-cols-2  gap-2">
             <Link to="/" className={tabClass(activeTab === 'login')}>
               Login
             </Link>
             <Link to="/signup" className={tabClass(activeTab === 'register')}>
               Register
-            </Link>
-            <Link to="/forgot-password" className={tabClass(activeTab === 'forgot')}>
-              Forgot
             </Link>
           </div>
 
