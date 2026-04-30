@@ -1,84 +1,74 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export default function ForgotPasswordForm() {
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [message, setMessage] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
+    e.preventDefault()
+    setLoading(true)
+    setMessage('')
 
     try {
-      const res = await fetch("/api/auth/forgot-password", {
-        method: "POST",
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({ email }),
-      });
+      })
 
-      const data = await res.json();
+      const data = await res.json()
 
       if (!res.ok) {
-        throw new Error(data.message || "Something went wrong");
+        throw new Error(data.message || 'Something went wrong')
       }
 
-      setMessage("Password reset link sent to your email 📩");
-      setEmail("");
-    } catch (error: any) {
-      setMessage(error.message);
+      setMessage('Password reset link sent to your email')
+      setEmail('')
+    } catch (error: unknown) {
+      setMessage(error instanceof Error ? error.message : 'Request failed')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-
-      {/* Email */}
+    <form onSubmit={handleSubmit} className="space-y-3">
       <div>
-        <label className="block text-sm font-medium mb-1">
-          Email Address
-        </label>
+        <label className="mb-1 block text-xs font-semibold text-slate-600">Registered Email *</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
           placeholder="Enter your registered email"
         />
       </div>
 
-      {/* Button */}
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+        className="w-full rounded-md bg-blue-600 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
       >
-        {loading ? "Sending..." : "Send Reset Link"}
+        {loading ? 'Sending...' : 'Send Reset Link'}
       </button>
 
-      {/* Message */}
       {message && (
-        <p className="text-center text-sm mt-2 text-gray-700">
+        <p className="mt-2 text-center text-xs text-slate-600">
           {message}
         </p>
       )}
 
-      {/* Back to Login */}
-      <p className="text-center text-sm mt-4">
-        Remember your password?{" "}
-        <Link
-          to="/"
-          className="text-blue-600 font-medium hover:underline"
-        >
+      <p className="mt-3 text-center text-xs">
+        Remember your password?{' '}
+        <Link to="/" className="font-medium text-blue-600 hover:underline">
           Sign In
         </Link>
       </p>
     </form>
-  );
+  )
 }
